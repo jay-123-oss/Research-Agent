@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Newspaper Agent</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/chat.css">
+
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- ================= Sidebar ================= -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>📰 AI Newspaper</h2>
+            </div>
+
+            <button id="newChatBtn" class="new-chat-btn">
+                + New Chat
+            </button>
+
+            <div class="history">
+
+                <h3>Recent Chats</h3>
+
+                <ul id="historyList">
+
+                    <!-- Chat History -->
+
+                </ul>
+
+            </div>
+
+        </aside>
+
+        <!-- ================= Main ================= -->
+
+        <main class="main">
+
+            <!-- Header -->
+
+            <header class="header">
+
+                <div>
+
+                    <h2>AI Newspaper Agent</h2>
+
+                    <p>
+                        Latest News • GitHub Repositories • Research Papers • New Tools
+                    </p>
+
+                </div>
+
+            </header>
+
+            <!-- Chat Area -->
+
+            <section id="chatContainer" class="chat-container">
+
+                <!-- Welcome -->
+
+                <div class="welcome">
+
+                    <h1>👋 Welcome</h1>
+
+                    <p>
+
+                        Enter any topic to generate an AI-powered technology newspaper.
+
+                    </p>
+
+                </div>
+
+                <!-- Messages -->
+
+                <div id="messages">
+
+                </div>
+
+            </section>
+
+            <!-- Typing -->
+
+            <div
+                id="typingIndicator"
+                class="typing-indicator"
+                style="display:none;"
+            >
+
+                AI is researching...
+
+            </div>
+
+            <!-- Input -->
+
+            <footer class="input-area">
+
+                <textarea
+                    id="messageInput"
+                    placeholder="Enter a topic... (Example: LangGraph, OpenAI, AI Agents)"
+                    rows="2"
+                ></textarea>
+
+                <button id="sendBtn">
+
+                    Send
+
+                </button>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="/static/js/chat.js"></script>
+
+</body>
+
+</html>

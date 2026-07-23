@@ -1,0 +1,1043 @@
+/* ===========================================
+   AI Newspaper Agent
+   style.css (Part 1)
+=========================================== */
+
+/* Google Font */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --bg:#111827;
+
+    --sidebar:#1f2937;
+
+    --card:#1e293b;
+
+    --primary:#2563eb;
+
+    --primary-hover:#1d4ed8;
+
+    --border:#334155;
+
+    --text:#f8fafc;
+
+    --text-light:#94a3b8;
+
+    --success:#22c55e;
+
+    --danger:#ef4444;
+
+}
+
+
+body{
+
+    font-family:"Inter",sans-serif;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    overflow:hidden;
+
+}
+
+
+/* =======================================
+            Layout
+======================================= */
+
+.app{
+
+    display:flex;
+
+    width:100vw;
+
+    height:100vh;
+
+}
+
+
+/* =======================================
+            Sidebar
+======================================= */
+
+.sidebar{
+
+    width:280px;
+
+    background:var(--sidebar);
+
+    border-right:1px solid var(--border);
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+
+.logo{
+
+    padding:25px;
+
+    border-bottom:1px solid var(--border);
+
+}
+
+.logo h2{
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+
+.new-chat-btn{
+
+    margin:20px;
+
+    border:none;
+
+    outline:none;
+
+    padding:14px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    background:var(--primary);
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.new-chat-btn:hover{
+
+    background:var(--primary-hover);
+
+}
+
+
+.history{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    padding:20px;
+
+}
+
+
+.history h3{
+
+    margin-bottom:15px;
+
+    color:var(--text-light);
+
+    font-size:14px;
+
+}
+
+
+.history ul{
+
+    list-style:none;
+
+}
+
+
+.history li{
+
+    background:var(--card);
+
+    margin-bottom:10px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+.history li:hover{
+
+    background:#2b3d55;
+
+}
+
+
+/* =======================================
+            Main
+======================================= */
+
+.main{
+
+    flex:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+
+/* =======================================
+            Header
+======================================= */
+
+.header{
+
+    padding:20px 35px;
+
+    border-bottom:1px solid var(--border);
+
+    background:#0f172a;
+
+}
+
+
+.header h2{
+
+    font-size:24px;
+
+    font-weight:700;
+
+}
+
+
+.header p{
+
+    color:var(--text-light);
+
+    margin-top:6px;
+
+}
+
+
+/* =======================================
+            Chat Area
+======================================= */
+
+.chat-container{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    padding:35px;
+
+}
+
+
+.welcome{
+
+    text-align:center;
+
+    margin-top:120px;
+
+}
+
+
+.welcome h1{
+
+    font-size:50px;
+
+    margin-bottom:15px;
+
+}
+
+
+.welcome p{
+
+    color:var(--text-light);
+
+    font-size:18px;
+
+}
+
+
+#messages{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:25px;
+
+}
+
+
+/* =======================================
+            Chat Bubble
+======================================= */
+
+.message{
+
+    max-width:900px;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    line-height:1.8;
+
+    font-size:15px;
+
+}
+
+
+.user{
+
+    align-self:flex-end;
+
+    background:var(--primary);
+
+}
+
+
+.assistant{
+
+    align-self:flex-start;
+
+    background:var(--card);
+
+}
+
+
+/* =======================================
+        Typing Indicator
+======================================= */
+
+.typing-indicator{
+
+    padding:15px 35px;
+
+    color:var(--text-light);
+
+}
+
+
+/* =======================================
+            Input Area
+======================================= */
+
+.input-area{
+
+    display:flex;
+
+    gap:15px;
+
+    padding:20px;
+
+    border-top:1px solid var(--border);
+
+    background:#0f172a;
+
+}
+
+
+.input-area textarea{
+
+    flex:1;
+
+    resize:none;
+
+    border:none;
+
+    outline:none;
+
+    background:var(--card);
+
+    color:white;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    font-size:15px;
+
+    min-height:60px;
+
+}
+
+
+.input-area button{
+
+    width:120px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    background:var(--primary);
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+
+.input-area button:hover{
+
+    background:var(--primary-hover);
+
+}
+
+
+/* =======================================
+        Scrollbar
+======================================= */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#475569;
+
+    border-radius:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}/* ===========================================
+   AI Newspaper Agent
+   style.css (Part 2)
+=========================================== */
+
+
+/* =======================================
+        Message Animation
+======================================= */
+
+.message{
+
+    animation:fadeIn .35s ease-in-out;
+
+}
+
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(10px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/* =======================================
+        Typing Animation
+======================================= */
+
+.typing-indicator{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+}
+
+
+.typing-indicator::after{
+
+    content:"";
+
+    width:35px;
+
+    height:10px;
+
+    background:
+    radial-gradient(circle,#94a3b8 3px,transparent 4px);
+
+    background-size:12px 12px;
+
+    animation:typing 1s infinite;
+
+}
+
+
+@keyframes typing{
+
+    0%{
+
+        opacity:.3;
+
+    }
+
+    50%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:.3;
+
+    }
+
+}
+
+
+
+/* =======================================
+        Markdown Content
+======================================= */
+
+
+.markdown{
+
+    line-height:1.8;
+
+}
+
+
+.markdown h1{
+
+    font-size:32px;
+
+    margin-bottom:20px;
+
+}
+
+
+.markdown h2{
+
+    font-size:24px;
+
+    margin-top:25px;
+
+    margin-bottom:15px;
+
+}
+
+
+.markdown h3{
+
+    font-size:20px;
+
+    margin-top:20px;
+
+}
+
+
+.markdown p{
+
+    margin:12px 0;
+
+}
+
+
+.markdown ul{
+
+    padding-left:25px;
+
+}
+
+
+.markdown li{
+
+    margin:8px 0;
+
+}
+
+
+
+/* =======================================
+        Code Block
+======================================= */
+
+
+.markdown pre{
+
+    background:#020617;
+
+    border:1px solid var(--border);
+
+    padding:20px;
+
+    border-radius:12px;
+
+    overflow-x:auto;
+
+}
+
+
+.markdown code{
+
+    font-family:
+
+    "Fira Code",
+    monospace;
+
+    color:#38bdf8;
+
+}
+
+
+.markdown blockquote{
+
+    border-left:4px solid var(--primary);
+
+    padding-left:15px;
+
+    color:var(--text-light);
+
+    margin:15px 0;
+
+}
+
+
+
+/* =======================================
+        Table Styling
+======================================= */
+
+
+.markdown table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin:20px 0;
+
+}
+
+
+.markdown th{
+
+    background:#334155;
+
+    padding:12px;
+
+    text-align:left;
+
+}
+
+
+.markdown td{
+
+    padding:12px;
+
+    border-bottom:
+
+    1px solid var(--border);
+
+}
+
+
+
+/* =======================================
+        Newspaper Cards
+======================================= */
+
+
+.news-card,
+.repo-card,
+.paper-card,
+.tool-card{
+
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+    padding:20px;
+
+    margin:15px 0;
+
+    transition:.3s;
+
+}
+
+
+
+.news-card:hover,
+.repo-card:hover,
+.paper-card:hover,
+.tool-card:hover{
+
+
+    transform:translateY(-5px);
+
+    border-color:var(--primary);
+
+}
+
+
+
+/* Card Title */
+
+.card-title{
+
+
+    font-size:20px;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+
+
+.card-description{
+
+
+    color:var(--text-light);
+
+    line-height:1.7;
+
+}
+
+
+
+/* Card Link */
+
+
+.card-link{
+
+
+    display:inline-block;
+
+    margin-top:15px;
+
+    color:#38bdf8;
+
+    text-decoration:none;
+
+}
+
+
+.card-link:hover{
+
+
+    text-decoration:underline;
+
+}
+
+
+
+/* =======================================
+        Status Badge
+======================================= */
+
+
+.badge{
+
+
+    display:inline-block;
+
+    padding:5px 12px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    background:#1e40af;
+
+    color:white;
+
+}
+
+
+.badge.success{
+
+    background:#166534;
+
+}
+
+
+.badge.warning{
+
+    background:#854d0e;
+
+}
+
+
+
+/* =======================================
+        Loading Animation
+======================================= */
+
+
+.loader{
+
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:50%;
+
+    border:4px solid var(--border);
+
+    border-top-color:var(--primary);
+
+    animation:spin 1s linear infinite;
+
+}
+
+
+
+@keyframes spin{
+
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+
+
+
+/* =======================================
+        Buttons
+======================================= */
+
+
+button{
+
+    user-select:none;
+
+}
+
+
+button:active{
+
+    transform:scale(.96);
+
+}
+
+
+
+/* =======================================
+        Empty State
+======================================= */
+
+
+.empty-state{
+
+
+    text-align:center;
+
+    margin-top:100px;
+
+    color:var(--text-light);
+
+}
+
+
+
+.empty-state h2{
+
+
+    font-size:30px;
+
+    margin-bottom:10px;
+
+}
+
+
+
+
+/* =======================================
+        Mobile Responsive
+======================================= */
+
+
+@media(max-width:900px){
+
+
+    .sidebar{
+
+        width:80px;
+
+    }
+
+
+    .logo h2{
+
+        font-size:0;
+
+    }
+
+
+    .new-chat-btn{
+
+        font-size:0;
+
+    }
+
+
+    .new-chat-btn::before{
+
+        content:"+";
+
+        font-size:25px;
+
+    }
+
+
+    .history{
+
+        display:none;
+
+    }
+
+
+    .header{
+
+        padding:15px;
+
+    }
+
+
+    .chat-container{
+
+        padding:15px;
+
+    }
+
+
+    .input-area{
+
+        padding:12px;
+
+    }
+
+
+    .input-area button{
+
+        width:70px;
+
+    }
+
+
+}
+
+
+
+
+@media(max-width:600px){
+
+
+    .sidebar{
+
+        display:none;
+
+    }
+
+
+    .header h2{
+
+        font-size:20px;
+
+    }
+
+
+    .welcome h1{
+
+        font-size:35px;
+
+    }
+
+
+    .message{
+
+        max-width:100%;
+
+    }
+
+
+    .input-area{
+
+        flex-direction:column;
+
+    }
+
+
+    .input-area button{
+
+        width:100%;
+
+        height:50px;
+
+    }
+
+
+}
+
+
+
+/* =======================================
+        Smooth UI
+======================================= */
+
+
+*{
+
+    scroll-behavior:smooth;
+
+}
+
