@@ -1,3 +1,4 @@
+import os
 from dotenv import load_dotenv
 
 from langchain_mistralai import ChatMistralAI
@@ -12,8 +13,10 @@ from tools.new_tool import search_latest_tools
 load_dotenv()
 
 
+model_name = os.getenv("MISTRAL_MODEL", "open-mistral-nemo")
+
 llm = ChatMistralAI(
-    model="mistral-medium-latest",
+    model=model_name,
     temperature=0.2,
 )
 
