@@ -1,2 +1,24 @@
-env/ 
+# Environment variables & secrets
 .env
+.env.*
+!.env.example
+
+# Virtual Environments
+env/
+venv/
+.venv/
+ENV/
+
+# Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Testing & Logs
+.pytest_cache/
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db

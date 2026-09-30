@@ -19,19 +19,8 @@ router = APIRouter()
 @router.post("/chat", response_model=ChatResponse)
 async def chat(request: ChatRequest):
 
-    # Create session if not provided
-    if request.session_id is None:
-        session_id = session_manager.create_session()
-    else:
-        session_id = request.session_id
-
-        if not session_manager.exists(session_id):
-            raise HTTPException(
-                status_code=404,
-                detail="Session not found."
-            )
-
-    session_manager.touch(session_id)
+    # Get existing session or create a new one
+    session_id = session_manager.get_or_create(request.session_id)
 
     # Save user message
     chat_history.add_user_message(
@@ -65,7 +54,7 @@ async def chat(request: ChatRequest):
 
 
 # ---------------------------------------------------------
-# Streaming Chat (placeholder)
+# Streaming Chat
 # ---------------------------------------------------------
 
 @router.post("/chat/stream")
@@ -73,10 +62,7 @@ async def chat_stream(request: ChatRequest):
 
     async def event_generator():
 
-        session_id = request.session_id
-
-        if session_id is None:
-            session_id = session_manager.create_session()
+        session_id = session_manager.get_or_create(request.session_id)
 
         chat_history.add_user_message(
             session_id,
@@ -87,26 +73,31 @@ async def chat_stream(request: ChatRequest):
             session_id
         )
 
+        ai_response = ""
 
-        async for event in agent.astream_events(
-            {
-                "messages": messages
-            },
-            version="v2"
-        ):
+        try:
+            async for event in agent.astream_events(
+                {
+                    "messages": messages
+                },
+                version="v2"
+            ):
+                if event["event"] == "on_chat_model_stream":
+                    chunk = event["data"]["chunk"]
+                    if chunk.content:
+                        content_str = chunk.content if isinstance(chunk.content, str) else str(chunk.content)
+                        ai_response += content_str
+                        yield content_str
 
-            if event["event"] == "on_chat_model_stream":
+            # Save full AI response to history
+            if ai_response:
+                chat_history.add_ai_message(
+                    session_id,
+                    ai_response
+                )
 
-                chunk = event["data"]["chunk"]
-
-                if chunk.content:
-
-                    yield chunk.content
-
-
-        # save final response
-        # optional: collect chunks if required
-
+        except Exception as e:
+            yield f"\n[Error: {str(e)}]"
 
     return StreamingResponse(
         event_generator(),

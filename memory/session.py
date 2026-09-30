@@ -6,8 +6,9 @@ class SessionManager:
     def __init__(self):
         self.sessions = {}
 
-    def create_session(self) -> str:
-        session_id = str(uuid.uuid4())
+    def create_session(self, session_id: str = None) -> str:
+        if not session_id:
+            session_id = str(uuid.uuid4())
 
         self.sessions[session_id] = {
             "created_at": datetime.utcnow(),
@@ -15,6 +16,12 @@ class SessionManager:
         }
 
         return session_id
+
+    def get_or_create(self, session_id: str = None) -> str:
+        if session_id and self.exists(session_id):
+            self.touch(session_id)
+            return session_id
+        return self.create_session(session_id)
 
     def exists(self, session_id: str) -> bool:
         return session_id in self.sessions

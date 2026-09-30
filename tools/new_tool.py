@@ -14,23 +14,24 @@ client = TavilyClient(
 @tool
 def search_latest_tools(topic: str):
     """
-    Search latest news articles related to a topic.
+    Search latest developer tools, libraries, frameworks, and software tools related to a topic.
 
     Args:
-        topic: Topic name for searching latest news.
+        topic: Technology or topic name for searching latest tools and releases.
 
     Returns:
-        Latest 5 news articles.
+        List of latest 5 software tools, developer utilities, or libraries with title, URL, and summary.
     """
 
     response = client.search(
         query=f"""
-        You are an AI news research assistant.
+        You are a technology research assistant.
 
-        Find the latest 5 news articles related to "{topic}".
+        Find the latest and trending software tools, developer utilities, AI tools, libraries, or frameworks related to "{topic}".
 
         Requirements:
-        - Prioritize news published within the last 30 days. 
+        - Prioritize newly launched or trending tools in the last 6 months.
+        - Return top 5 tools or developer utilities.
         """,
         search_depth="advanced",
         max_results=5,
